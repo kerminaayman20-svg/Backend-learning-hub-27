@@ -16,7 +16,45 @@ const router = Router();
  *   post:
  *     tags: [Auth]
  *     summary: Register a new user
- *     // TODO: complete parameters, requestBody, responses
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [name, email, password]
+ *             properties:
+ *               name:
+ *                 type: string
+ *                 example: Sindbad
+ *               email:
+ *                 type: string
+ *                 format: email
+ *                 example: sindbad@vault.com
+ *               password:
+ *                 type: string
+ *                 format: password
+ *                 example: Secret123!
+ *               role:
+ *                 type: string
+ *                 enum: [user, admin]
+ *                 example: user
+ *     responses:
+ *       201:
+ *         description: User registered successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                 user:
+ *                   $ref: '#/components/schemas/User'
+ *       400:
+ *         description: Invalid input or email already in use
+ *       500:
+ *         description: Internal server error
  */
 router.post("/register", register);
 
@@ -26,7 +64,38 @@ router.post("/register", register);
  *   post:
  *     tags: [Auth]
  *     summary: Login and receive a JWT
- *     // TODO: complete parameters, requestBody, responses
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [email, password]
+ *             properties:
+ *               email:
+ *                 type: string
+ *                 format: email
+ *                 example: sindbad@vault.com
+ *               password:
+ *                 type: string
+ *                 format: password
+ *                 example: Secret123!
+ *     responses:
+ *       200:
+ *         description: Login successful
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                 token:
+ *                   type: string
+ *       401:
+ *         description: Invalid credentials
+ *       500:
+ *         description: Internal server error
  */
 router.post("/login", login);
 
@@ -36,7 +105,24 @@ router.post("/login", login);
  *   schemas:
  *     User:
  *       type: object
- *       // TODO: define properties (name, email, password, role)
+ *       required: [name, email, password]
+ *       properties:
+ *         name:
+ *           type: string
+ *           example: Sindbad
+ *         email:
+ *           type: string
+ *           format: email
+ *           example: sindbad@vault.com
+ *         password:
+ *           type: string
+ *           format: password
+ *           example: Secret123!
+ *         role:
+ *           type: string
+ *           enum: [user, admin]
+ *           default: user
+ *           example: user
  */
 
 export default router;

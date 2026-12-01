@@ -1,5 +1,5 @@
-import mongoose, { Document } from "mongoose";
-
+import mongoose, {Schema, Document } from "mongoose";
+// Done
 export interface IUser extends Document {
   name: string;
   email: string;
@@ -12,5 +12,25 @@ export interface IUser extends Document {
 //   email:    String, required, unique
 //   password: String, required
 //   role:     String, enum ["user","admin"], default "user"
+const userSchema: Schema<IUser>=new Schema({
+  name:{
+    type:String,
+    required:true,
+  },
+  email:{
+    type:String,
+    required:true,
+    unique:true,
+  },
+  password:{
+    type:String,
+    required:true,
+  },
+  role:{
+    type: String,
+    enum: ["user", "admin"],
+    default: "user",
+  }
+})
 
 export const User = mongoose.model<IUser>("User", /* userSchema */ new mongoose.Schema({}));

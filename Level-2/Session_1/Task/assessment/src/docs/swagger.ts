@@ -1,6 +1,6 @@
 import swaggerJsdoc from "swagger-jsdoc";
-
-const options = {
+// Done
+const options: swaggerJsdoc.Options = {
   definition: {
     openapi: "3.0.0",
     info: {
@@ -9,7 +9,15 @@ const options = {
       description: "Assessment API",
     },
     servers: [{ url: "http://localhost:3000" }],
-    // TODO: add components.securitySchemes.bearerAuth (type http, scheme bearer, bearerFormat JWT)
+    components: {
+      securitySchemes: {
+        bearerAuth: {
+          type: "http",
+          scheme: "bearer",
+          bearerFormat: "JWT",
+        },
+      },
+    },
   },
   apis: ["./src/routes/*.ts"],
 };
