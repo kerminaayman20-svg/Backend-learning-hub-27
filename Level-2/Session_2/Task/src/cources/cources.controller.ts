@@ -1,32 +1,49 @@
-import { Controller, Get, Query ,Param,Post, Body, Patch, Search} from '@nestjs/common';
-import { CourcesService, Course } from './cources.service.js';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
+import { ApiKeyGuard } from '../common/guards/api-key.guard.js';
+import { CourcesService } from './cources.service.js';
 import { CreateCourseDto } from './dtos/create-course.dto.js';
 import { UpdateCourseDto } from './dtos/update-course.dto.js';
+import type { Course } from './cources.service.js';
 
 @Controller('courses')
+@UseGuards(ApiKeyGuard)
 export class CourcesController {
-    private courseService:CourcesService;
-    constructor(courseService:CourcesService){
-        this.courseService=courseService;
-    }
+  private courseService: CourcesService;
 
-    @Get()
-    public getCourses(@Query("search") search?:string){
-        return this.courseService.getAllCourses(search);
-    }
+  constructor(courseService: CourcesService) {
+    this.courseService = courseService;
+  }
 
-    @Get('/:id')
-    public getCourseById(@Param("id") id:string){
-        return this.courseService.getCourseById(id);
-    }
+  @Get()
+  public getCourses(@Query('search') search?: string): Course[] {
+    return this.courseService.getAllCourses(search);
+  }
 
-    @Post()
-    public createCourse(@Body() body:CreateCourseDto){
-        return this.courseService.createNewCourse(body);
-    }
+  @Get('/:id')
+  public getCourseById(@Param('id', ParseIntPipe) id: number): Course {
+    return this.courseService.getCourseById(id);
+  }
 
-    @Patch("/:id")
-    public updateCourse(@Param("id") id:string,@Body() body:UpdateCourseDto){
-        return this.courseService.updateCourse(id,body);
-    }
+  @Post()
+  public createCourse(@Body() body: CreateCourseDto): Course {
+    return this.courseService.createNewCourse(body);
+  }
+
+  @Patch('/:id')
+  public updateCourse(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() body: UpdateCourseDto,
+  ): Course {
+    return this.courseService.updateCourse(id, body);
+  }
 }
